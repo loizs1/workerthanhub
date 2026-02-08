@@ -2,15 +2,15 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
 
-    // 🔒 SECRET STATS ENDPOINT
-    if (url.pathname === "/__stats__") {
-      if (url.searchParams.get("key") !== "YOUR_SECRET_KEY") {
+    // 🔐 PRIVATE STATS (ONLY YOU)
+    if (url.pathname === "/stats") {
+      if (url.searchParams.get("key") !== "CHANGE_THIS_SECRET") {
         return new Response("Forbidden", { status: 403 });
       }
 
-      const count = await env.VISITS_KV.get("visits") || 0;
+      const visits = await env.VISITS_KV.get("visits") || "0";
       return new Response(
-        JSON.stringify({ visits: Number(count) }),
+        JSON.stringify({ visits: Number(visits) }),
         { headers: { "Content-Type": "application/json" } }
       );
     }
